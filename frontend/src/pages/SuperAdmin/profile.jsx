@@ -45,10 +45,10 @@ export default function ProfilePage() {
   const [isEditingPersonal, setIsEditingPersonal] = React.useState(false)
   const [isEditingBusiness, setIsEditingBusiness] = React.useState(false)
   const [personalData, setPersonalData] = React.useState({
-    fullName: user?.name || "Kolhapur Municipal Corporation",
+    fullName: user?.name || "Civic Administration",
     email: user?.email || "super@civic.com",
     phone: "9456453231",
-    location: "Kolhapur",
+    location: "",
   })
 
   // Update state when user context loads

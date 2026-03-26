@@ -31,14 +31,14 @@ function Recenter({ center, zoom = 15 }) {
 }
 
 export function LocationMap({ center, selected, onSelect, height = "400px" }) {
-  const fallbackCenter = [20.2961, 74.2376] // Kolhapur default
+  const fallbackCenter = [20.5937, 78.9629] // India center
   const pos = selected ? [selected.lat, selected.lng] : center ? [center.lat, center.lng] : fallbackCenter
 
   return (
     <div style={{ height, width: "100%", borderRadius: "8px", overflow: "hidden" }}>
       <MapContainer
         center={pos}
-        zoom={center || selected ? 15 : 12}
+        zoom={center || selected ? 15 : 5}
         style={{ height: "100%", width: "100%" }}
         scrollWheelZoom
       >

@@ -39,6 +39,23 @@ function HeatLayer({ points }) {
     return null
 }
 
+// Auto-fit map bounds to issue markers
+function FitBounds({ issues }) {
+    const map = useMap()
+
+    React.useEffect(() => {
+        const validIssues = issues.filter(i => i.latitude && i.longitude)
+        if (validIssues.length === 0) return
+
+        const bounds = L.latLngBounds(validIssues.map(i => [i.latitude, i.longitude]))
+        map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 })
+    }, [issues, map])
+
+    return null
+}
+
+const INDIA_CENTER = [20.5937, 78.9629]
+
 export default function HeatMap() {
     const [issues, setIssues] = React.useState([])
     const [selectedIssue, setSelectedIssue] = React.useState(null)
@@ -53,12 +70,6 @@ export default function HeatMap() {
             })
             .catch(() => setLoading(false))
     }, [])
-
-    const kolhapurCenter = [16.7050, 74.2433]
-    const bounds = [
-        [16.4, 73.8], // Southwest
-        [17.1, 74.7]  // Northeast
-    ]
 
     const heatPoints = issues
         .filter(i => i.latitude && i.longitude)
@@ -84,7 +95,7 @@ export default function HeatMap() {
             <div className="flex items-center justify-between">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight">Issue Analytics Heat Map</h2>
-                    <p className="text-muted-foreground">Visualizing complaint density across Kolhapur.</p>
+                    <p className="text-muted-foreground">Visualizing complaint density across your region.</p>
                 </div>
                 <div className="flex gap-2">
                     <Badge variant="outline" className="bg-orange-50 text-orange-700 border-orange-200">
@@ -105,10 +116,8 @@ export default function HeatMap() {
                     )}
 
                     <MapContainer
-                        center={kolhapurCenter}
-                        zoom={13}
-                        minZoom={11}
-                        maxBounds={bounds}
+                        center={INDIA_CENTER}
+                        zoom={5}
                         style={{ height: "100%", width: "100%" }}
                         scrollWheelZoom={true}
                     >
@@ -118,6 +127,7 @@ export default function HeatMap() {
                         />
 
                         <HeatLayer points={heatPoints} />
+                        <FitBounds issues={issues} />
 
                         {issues.filter(i => i.latitude && i.longitude).map((issue) => (
                             <Marker

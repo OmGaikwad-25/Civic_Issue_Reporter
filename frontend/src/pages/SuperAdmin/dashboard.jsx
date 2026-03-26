@@ -51,11 +51,7 @@ export default function SuperAdminDashboard() {
     window.location.reload() // Reload to trigger the App.jsx routing logic
   }
 
-  const REGION_OPTIONS = [
-    "Gadhinglaj", "Jaysingpur", "Panahala", "Murgud", "Kurundwad",
-    "Kagal", "Wadgaon (Hatkanangale)", "Malkapur (Shahuwadi)", "Ajara",
-    "Chandgad", "Hupari", "Kolhapur", "Ichalkaranji"
-  ]
+
 
   const [regions, setRegions] = React.useState([])
   const [selectedRegion, setSelectedRegion] = React.useState("all")
@@ -213,19 +209,12 @@ export default function SuperAdminDashboard() {
               </div>
               <div className="grid gap-2">
                 <Label>Region</Label>
-                <select
+                <Input
                   value={adminRegion}
                   onChange={(e) => setAdminRegion(e.target.value)}
-                  className="h-10 w-full rounded-md border px-3 text-sm"
+                  placeholder="Enter region name (e.g., Mumbai, Pune, Delhi)"
                   required
-                >
-                  <option value="">Select Region</option>
-                  {REGION_OPTIONS.map((name) => (
-                    <option key={name} value={name}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
 
               <DialogFooter>

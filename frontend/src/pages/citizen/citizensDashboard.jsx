@@ -46,21 +46,7 @@ const DEPARTMENT_OPTIONS = [
     "Other",
 ]
 
-const REGION_SUGGESTIONS_DEFAULT = [
-    "Gadhinglaj",
-    "Jaysingpur",
-    "Panahala",
-    "Murgud",
-    "Kurundwad",
-    "Kagal",
-    "Wadgaon (Hatkanangale)",
-    "Malkapur (Shahuwadi)",
-    "Ajara",
-    "Chandgad",
-    "Hupari",
-    "Kolhapur",
-    "Ichalkaranji"
-]
+const REGION_SUGGESTIONS_DEFAULT = []
 
 const captureLocation = () => {
     return new Promise((resolve) => {
@@ -138,21 +124,21 @@ export default function CitizenDashboard() {
                 try {
                     const base64 = reader.result
                     const mimeType = reportForm.photo.type || 'image/jpeg'
-                    
+
                     const result = await issueService.analyzeImage(base64, mimeType)
-                    
+
                     setReportForm(f => ({ ...f, description: result.description }))
                     setAiGenerated(true)
-                    toast({ 
-                        title: "✨ AI Analysis Complete", 
-                        description: "Description generated! You can edit it before submitting." 
+                    toast({
+                        title: "✨ AI Analysis Complete",
+                        description: "Description generated! You can edit it before submitting."
                     })
                 } catch (error) {
                     console.error('Analysis error:', error)
-                    toast({ 
-                        title: "Analysis failed", 
+                    toast({
+                        title: "Analysis failed",
                         description: error.message || "Please write the description manually.",
-                        variant: "destructive" 
+                        variant: "destructive"
                     })
                 } finally {
                     setAnalyzing(false)
@@ -290,19 +276,18 @@ export default function CitizenDashboard() {
                                 >
                                     <div className="space-y-3">
                                         <Label>Region *</Label>
-                                        <select
+                                        <Input
                                             value={reportForm.regionName}
                                             onChange={(e) => setReportForm((f) => ({ ...f, regionName: e.target.value }))}
-                                            className="h-10 w-full rounded-md border px-3 text-sm"
+                                            placeholder="Type your region / city name"
+                                            list="region-suggestions"
                                             required
-                                        >
-                                            <option value="">Select region</option>
+                                        />
+                                        <datalist id="region-suggestions">
                                             {regions.map((name) => (
-                                                <option key={name} value={name}>
-                                                    {name}
-                                                </option>
+                                                <option key={name} value={name} />
                                             ))}
-                                        </select>
+                                        </datalist>
                                     </div>
 
                                     <div className="space-y-3">
@@ -334,7 +319,7 @@ export default function CitizenDashboard() {
                                         </p>
                                     </div>
 
-                                  
+
 
                                     <div className="space-y-2">
                                         <Label>Issue Photo *</Label>
@@ -406,7 +391,7 @@ export default function CitizenDashboard() {
                                         )}
                                     </div>
 
-                                      <div className="space-y-2">
+                                    <div className="space-y-2">
                                         <div className="flex items-center justify-between">
                                             <Label>Issue Description *</Label>
                                             {aiGenerated && (
@@ -472,7 +457,7 @@ export default function CitizenDashboard() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
                     <h2 className="text-3xl font-bold tracking-tight">Citizen Dashboard</h2>
-                    <p className="text-muted-foreground">Stay updated with civic issues in Kolhapur.</p>
+                    <p className="text-muted-foreground">Stay updated with civic issues in your area.</p>
                 </div>
                 <Button onClick={() => setIsReporting(true)} className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 font-semibold">
                     <Plus className="mr-2 h-4 w-4" /> Report New Issue
